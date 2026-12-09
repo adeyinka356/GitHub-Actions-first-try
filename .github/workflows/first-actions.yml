@@ -7,19 +7,16 @@ jobs:
     runs-on: ubuntu-24.04
     strategy:
       matrix:
-        # Wrapping versions in quotes prevents YAML parsing errors with trailing zeros (like 3.10)
-        python-version: ["3.8"]
+        python-version: ["3.8", "3.9"]
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
-          # Optional: Enables automatic caching for faster subsequent runs
-          cache: 'pip'
 
       - name: Install dependencies
         run: |
@@ -27,7 +24,6 @@ jobs:
           pip install pytest
 
       - name: Run tests
-        # Specifying the working directory explicitly is cleaner than running 'cd' in a multi-line script
         working-directory: ./src
         run: |
           python -m pytest addition.py
